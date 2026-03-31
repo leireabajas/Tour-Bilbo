@@ -1,0 +1,42 @@
+<div class="container">
+
+  <mat-card class="welcome-card">
+    <div class="card-header-image">
+      <img src="/assets/images/opening-bilbao.jpg" alt="Bilbao">
+      <div class="overlay">
+        <h2>Ongi etorri, {{ userName }}! 👋</h2>
+        <p>Tu aventura en Bilbao empieza aquí.</p>
+      </div>
+    </div>
+    <mat-card-content>
+      <p class="intro-text">
+        He preparado esta guía para descubrir los secretos de la ciudad.
+        ¡Completa retos para ganar premios!
+      </p>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="primary" routerLink="/itinerary">
+        Ver Itinerario
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value">{{ progress }} / {{ totalChallenges }}</div>
+        <div class="stat-label">Retos</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-icon">🎟️</div>
+        <div class="stat-value">0</div>
+        <div class="stat-label">Vales</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+</div>

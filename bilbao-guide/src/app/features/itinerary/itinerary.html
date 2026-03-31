@@ -1,0 +1,27 @@
+<div class="container">
+  <h2 class="page-title">Tu Plan de Viaje 🗺️</h2>
+
+  <mat-accordion multi="false">
+
+    @for (item of tripDays; track item) {
+      <mat-expansion-panel class="day-panel">
+
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <strong>{{ item.day }}</strong>
+          </mat-panel-title>
+          <mat-panel-description>
+            {{ item.title }}
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div class="panel-content">
+          <mat-icon color="primary" class="big-icon">{{ item.icon }}</mat-icon>
+          <p>{{ item.description }}</p>
+        </div>
+
+      </mat-expansion-panel>
+    }
+
+  </mat-accordion>
+</div>

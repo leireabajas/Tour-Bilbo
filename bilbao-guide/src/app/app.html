@@ -1,0 +1,26 @@
+<mat-toolbar color="primary" class="top-bar">
+  <span>Bilbao Guide ⚡</span>
+  <span class="spacer"></span>
+</mat-toolbar>
+
+<div class="content-container">
+  <router-outlet></router-outlet>
+</div>
+
+<mat-toolbar class="bottom-nav">
+  <button mat-icon-button routerLink="/home" routerLinkActive="active-link">
+    <mat-icon>home</mat-icon>
+  </button>
+
+  <button mat-icon-button routerLink="/itinerary" routerLinkActive="active-link">
+    <mat-icon>map</mat-icon>
+  </button>
+
+  <button mat-icon-button routerLink="/places" routerLinkActive="active-link">
+    <mat-icon>place</mat-icon>
+  </button>
+
+  <button mat-icon-button routerLink="/passport" routerLinkActive="active-link">
+    <mat-icon>local_activity</mat-icon>
+  </button>
+</mat-toolbar>

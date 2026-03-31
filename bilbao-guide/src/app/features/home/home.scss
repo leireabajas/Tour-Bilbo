@@ -1,0 +1,58 @@
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Estilo de la tarjeta de bienvenida */
+.welcome-card {
+  overflow: hidden; /* Para que la imagen no se salga de las esquinas redondas */
+  border-radius: 16px;
+}
+
+.card-header-image {
+  position: relative;
+  height: 200px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta la imagen para que llene el hueco */
+  }
+
+  .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Sombra negra */
+    padding: 20px;
+    color: white;
+
+    h2 { margin: 0; font-size: 1.5rem; }
+    p { margin: 5px 0 0; opacity: 0.9; }
+  }
+}
+
+.intro-text {
+  padding-top: 16px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Cuadrícula para las estadísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Dos columnas iguales */
+  gap: 16px;
+}
+
+.stat-card {
+  text-align: center;
+  border-radius: 12px;
+
+  .stat-icon { font-size: 2rem; margin-bottom: 8px; }
+  .stat-value { font-size: 1.5rem; font-weight: bold; color: #3f51b5; }
+  .stat-label { color: #777; font-size: 0.9rem; }
+}

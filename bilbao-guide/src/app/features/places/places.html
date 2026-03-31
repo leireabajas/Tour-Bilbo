@@ -1,0 +1,51 @@
+<div class="map-container">
+
+  <div id="map"></div>
+
+  <div class="admin-toggle">
+    <mat-slide-toggle
+      [(ngModel)]="isAdminMode"
+      (change)="toggleAdminMode()"
+      color="accent">
+      <span class="admin-text">Modo Admin 🛠️</span>
+    </mat-slide-toggle>
+  </div>
+
+  @if (!selectedPlace && !isAdminMode) {
+    <button class="check-in-btn" (click)="checkLocation()">
+      <mat-icon>my_location</mat-icon>
+      DESBLOQUEAR SITIO
+    </button>
+  }
+
+  @if (selectedPlace) {
+    <div class="info-card-overlay">
+      <mat-card class="place-info-card">
+
+        <div class="image-header">
+          <img [src]="selectedPlace.image" [alt]="selectedPlace.name">
+          <button class="close-btn" (click)="closeCard()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="card-content">
+          <h2 class="place-title">{{ selectedPlace.name }}</h2>
+
+          <p class="subtitle">{{ selectedPlace.description }}</p>
+
+          <mat-divider></mat-divider>
+
+          <div class="story-container">
+            <h3>📖 La Historia</h3>
+            <p class="story-text">
+              {{ selectedPlace.story }}
+            </p>
+          </div>
+        </div>
+
+      </mat-card>
+    </div>
+  }
+
+</div>
