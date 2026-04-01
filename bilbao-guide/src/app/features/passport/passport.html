@@ -1,1 +1,292 @@
-<p>passport works!</p>
+<section class="passport-page">
+
+  <!-- HEADER -->
+  <header class="passport-header">
+    <div>
+      <h1>Pasaporte del viaje</h1>
+      <p>Cada paso queda registrado.</p>
+    </div>
+
+    <div class="avatar" *ngIf="selectedAvatar">
+      <img [src]="selectedAvatar" alt="Avatar seleccionado" />
+    </div>
+  </header>
+
+  <!-- RESUMEN -->
+  <section class="summary-card">
+    <span class="label">Estado actual</span>
+    <h2>{{ completedRecords }} registros completados</h2>
+    <p>{{ summaryMessage }}</p>
+  </section>
+
+  <!-- PROGRESO -->
+  <section class="progress-card">
+    <h3>Progreso</h3>
+
+    <div class="bar">
+      <div class="fill" [style.width.%]="progressPercentage"></div>
+    </div>
+
+    <div class="stats">
+      <div>
+        <span>Lugares</span>
+        <strong>{{ visitedPlaces }}/{{ totalPlaces }}</strong>
+      </div>
+
+      <div>
+        <span>Retos</span>
+        <strong>{{ completedChallenges }}/{{ totalChallenges }}</strong>
+      </div>
+
+      <div>
+        <span>Recompensas</span>
+        <strong>{{ rewardsUnlocked }}</strong>
+      </div>
+    </div>
+
+    <p class="note">Todo lo importante permanece aquí.</p>
+  </section>
+
+  <!-- LUGARES REGISTRADOS -->
+  <section class="section">
+    <div class="places-toggle-card" (click)="toggleVisitedPlaces()">
+      <div class="places-toggle-text">
+        <h3>Lugares registrados</h3>
+        <p>
+          {{ visitedPlacesList.length }}
+          {{ visitedPlacesList.length === 1
+          ? 'lugar ya vinculado al recorrido.'
+          : 'lugares ya vinculados al recorrido.' }}
+        </p>
+      </div>
+
+      <span class="places-toggle-icon" [class.open]="showVisitedPlaces">
+        ▾
+      </span>
+    </div>
+
+    <div class="places-compact-list" *ngIf="showVisitedPlaces">
+      <div class="place-row" *ngFor="let place of visitedPlacesList">
+        <span class="place-name">{{ getPlaceLabel(place) }}</span>
+        <span class="badge compact-badge">Registrado</span>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="showVisitedPlaces && visitedPlacesList.length === 0">
+      <p>Todavía no hay lugares registrados.</p>
+      <small>Cuando desbloquees sitios en el mapa, aparecerán aquí.</small>
+    </div>
+  </section>
+
+  <!-- RETOS OBLIGATORIOS -->
+  <section class="section">
+    <div class="section-toggle-card" (click)="toggleMandatoryChallenges()">
+      <div class="section-toggle-text">
+        <h3>Retos que forman parte del recorrido</h3>
+        <p>Pequeños momentos que no conviene dejar pasar.</p>
+      </div>
+
+      <span class="section-toggle-icon" [class.open]="showMandatoryChallenges">
+        ▾
+      </span>
+    </div>
+
+    <div class="list" *ngIf="showMandatoryChallenges">
+      <div
+        class="card"
+        *ngFor="let c of mandatoryChallenges"
+        [ngClass]="c.status"
+      >
+        <div>
+          <h4>{{ c.title }}</h4>
+          <p>{{ c.description }}</p>
+        </div>
+
+        <div class="card-side">
+          <span class="badge">{{ getStatusLabel(c.status) }}</span>
+
+          <button
+            class="challenge-action"
+            *ngIf="c.status !== 'completed' && !hasPendingRequest(c.id)"
+            (click)="requestChallengeApproval(c); $event.stopPropagation()"
+          >
+            Solicitar registro
+          </button>
+
+          <span
+            class="pending-request-label"
+            *ngIf="c.status !== 'completed' && hasPendingRequest(c.id)"
+          >
+            Pendiente de confirmación
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETOS OPCIONALES -->
+  <section class="section">
+    <h3>Retos opcionales</h3>
+    <p class="sub">Desvíos pequeños. Recompensas reales. Ninguno sobra.</p>
+
+    <div class="list">
+      <div
+        class="card optional"
+        *ngFor="let c of optionalChallenges"
+        [ngClass]="c.status"
+      >
+        <div>
+          <small class="reward" *ngIf="c.rewardLabel">{{ c.rewardLabel }}</small>
+          <h4>{{ c.title }}</h4>
+          <p>{{ c.description }}</p>
+        </div>
+
+        <div class="card-side">
+          <span class="badge">{{ getStatusLabel(c.status) }}</span>
+
+          <button
+            class="challenge-action"
+            *ngIf="c.status !== 'completed' && !hasPendingRequest(c.id)"
+            (click)="requestChallengeApproval(c)"
+          >
+            Solicitar registro
+          </button>
+
+          <span
+            class="pending-request-label"
+            *ngIf="c.status !== 'completed' && hasPendingRequest(c.id)"
+          >
+            Pendiente de confirmación
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EUSKERA -->
+  <section
+    class="euskera"
+    *ngFor="let c of euskeraChallenges"
+    [ngClass]="c.status"
+  >
+    <div class="euskera-header">
+      <h3>Palabras que empiezan a sonar familiares</h3>
+      <p>Pequeñas pruebas de euskera. Siempre dejan algo a cambio.</p>
+    </div>
+
+    <div class="quiz-preview">
+      <span class="quiz-label">{{ c.title }}</span>
+      <p>{{ c.description }}</p>
+      <small>3 opciones · Sin penalización · La recompensa permanece igualmente</small>
+    </div>
+
+    <button
+      *ngIf="c.status !== 'completed' && !hasPendingRequest(c.id)"
+      class="euskera-open-btn"
+      (click)="openEuskeraQuiz()"
+    >
+      Abrir reto
+    </button>
+
+    <span class="badge euskera-badge" *ngIf="c.status === 'completed'">
+      Registrado
+    </span>
+
+    <span
+      class="pending-request-label euskera-pending"
+      *ngIf="c.status !== 'completed' && hasPendingRequest(c.id)"
+    >
+      Pendiente de confirmación
+    </span>
+
+    <!-- MODAL QUIZ -->
+    <div class="quiz-modal-backdrop" *ngIf="showEuskeraQuiz">
+      <div class="quiz-modal">
+        <button class="quiz-close" (click)="closeEuskeraQuiz()">✕</button>
+
+        <ng-container *ngIf="!euskeraQuizCompleted; else euskeraFinished">
+          <div class="quiz-progress-top">
+            <span>
+              {{ currentEuskeraQuestionIndex + 1 }}/{{ euskeraQuestions.length }}
+            </span>
+
+            <div class="quiz-progress-bar">
+              <div
+                class="quiz-progress-fill"
+                [style.width.%]="euskeraProgressPercentage"
+              ></div>
+            </div>
+          </div>
+
+          <div class="quiz-question-block">
+            <h4>{{ currentEuskeraQuestion.question }}</h4>
+            <p>Elige una opción. No hay penalización por fallar.</p>
+          </div>
+
+          <div class="quiz-options">
+            <button
+              class="quiz-option"
+              *ngFor="let option of currentEuskeraQuestion.options"
+              [class.selected]="selectedEuskeraAnswer === option"
+              [disabled]="showEuskeraFeedback"
+              (click)="selectEuskeraAnswer(option)"
+            >
+              {{ option }}
+            </button>
+          </div>
+
+          <div class="quiz-feedback" *ngIf="showEuskeraFeedback">
+            <p *ngIf="isEuskeraAnswerCorrect" class="feedback-correct">
+              Bien visto. Esta ya empieza a sonar familiar.
+            </p>
+
+            <p *ngIf="!isEuskeraAnswerCorrect" class="feedback-soft">
+              Casi. Esta palabra guarda otro significado, pero la recompensa permanece igualmente.
+            </p>
+
+            <button class="quiz-next-btn" (click)="goToNextEuskeraStep(c)">
+              Continuar
+            </button>
+          </div>
+        </ng-container>
+
+        <ng-template #euskeraFinished>
+          <div class="quiz-finished">
+            <h4>La pequeña prueba queda registrada.</h4>
+            <p>Se ha enviado una solicitud para su validación.</p>
+            <button class="quiz-next-btn" (click)="closeEuskeraQuiz()">
+              Cerrar
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMPENSAS -->
+  <section class="section">
+    <h3>Recompensas registradas</h3>
+    <p class="sub">Detalles reservados para el camino.</p>
+
+    <div class="list">
+      <div
+        class="card reward-card"
+        *ngFor="let r of rewards"
+        [ngClass]="r.status"
+      >
+        <div>
+          <h4>{{ r.title }}</h4>
+          <p>{{ r.description }}</p>
+        </div>
+
+        <span class="badge">{{ getRewardStatusLabel(r.status) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Lo vivido permanece aquí.
+  </footer>
+
+</section>

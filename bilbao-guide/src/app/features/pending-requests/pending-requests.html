@@ -1,0 +1,94 @@
+<section class="pending-page">
+  <header class="pending-header">
+    <div>
+      <h1>Solicitudes de registro</h1>
+      <p>Acciones que esperan confirmación o ya han quedado validadas.</p>
+    </div>
+
+    <div class="avatar" *ngIf="selectedAvatar">
+      <img [src]="selectedAvatar" alt="Avatar seleccionado" />
+    </div>
+  </header>
+
+  <section class="pending-summary">
+    <span class="label">Estado actual</span>
+    <h2>{{ pendingRequests.length }} pendientes · {{ acceptedRequests.length }} aceptadas</h2>
+    <p>Aquí queda constancia de lo que sigue en revisión y de lo ya validado.</p>
+  </section>
+
+  <!-- PENDIENTES -->
+  <section class="requests-section">
+    <h3>Pendientes de confirmación</h3>
+    <p class="section-sub">Solicitudes que todavía esperan tu visto bueno.</p>
+
+    <div *ngIf="pendingRequests.length > 0; else noPending" class="requests-list">
+      <article class="request-card" *ngFor="let req of pendingRequests">
+        <div class="request-top">
+          <div class="request-info">
+            <h3>{{ req.title }}</h3>
+            <p>Solicitud enviada recientemente</p>
+          </div>
+
+          <span class="badge type-badge">{{ getTypeLabel(req.type) }}</span>
+        </div>
+
+        <div class="request-status-line">
+          <span class="badge pending-badge">Pendiente de confirmación</span>
+        </div>
+
+        <div class="request-actions">
+          <button class="accept-btn" (click)="acceptRequest(req.id)">
+            Aceptar registro
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #noPending>
+      <div class="empty-state">
+        <p>No hay solicitudes pendientes</p>
+        <small>Todo lo reciente ya ha sido revisado.</small>
+      </div>
+    </ng-template>
+  </section>
+
+  <!-- ACEPTADAS -->
+  <section class="requests-section accepted-section">
+    <h3>Aceptadas y registradas</h3>
+    <p class="section-sub">Solicitudes que ya recibieron confirmación.</p>
+
+    <div *ngIf="acceptedRequests.length > 0; else noAccepted" class="requests-list">
+      <article class="request-card accepted-card" *ngFor="let req of acceptedRequests">
+        <div class="request-top">
+          <div class="request-info">
+            <h3>{{ req.title }}</h3>
+            <p>La validación ya ha quedado registrada</p>
+          </div>
+
+          <span class="badge type-badge">{{ getTypeLabel(req.type) }}</span>
+        </div>
+
+        <div class="request-status-line">
+          <span class="badge accepted-badge">Aceptada y registrada</span>
+        </div>
+
+        <div class="request-actions">
+          <button class="undo-btn" (click)="undoAcceptRequest(req.id)">
+            Deshacer aceptación
+          </button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #noAccepted>
+      <div class="empty-state">
+        <p>Todavía no hay solicitudes aceptadas</p>
+        <small>Cuando confirmes registros, aparecerán aquí.</small>
+      </div>
+    </ng-template>
+  </section>
+
+  <footer class="pending-footer">
+    Nada queda sin revisar.
+  </footer>
+</section>

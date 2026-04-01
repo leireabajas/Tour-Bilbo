@@ -1,16 +1,92 @@
 <div class="map-container">
 
+  <!-- Contenedor donde Leaflet pinta el mapa -->
   <div id="map"></div>
 
+  <!-- Interruptor del modo administrador -->
   <div class="admin-toggle">
     <mat-slide-toggle
-      [(ngModel)]="isAdminMode"
-      (change)="toggleAdminMode()"
+      [checked]="isAdminMode"
+      (change)="toggleAdminMode($event)"
       color="accent">
       <span class="admin-text">Modo Admin 🛠️</span>
     </mat-slide-toggle>
   </div>
 
+  <!-- Ventana para introducir la contraseña del modo admin -->
+  @if (showPasswordInput) {
+    <div class="password-modal">
+      <mat-card class="password-card">
+        <h3>🔒 Acceso restringido</h3>
+        <p>Introduce la clave para continuar.</p>
+
+        <input
+          type="password"
+          [(ngModel)]="enteredPassword"
+          placeholder="Contraseña"
+          (keyup.enter)="checkPassword()"
+        />
+
+        <div class="password-actions">
+          <button mat-stroked-button (click)="cancelPassword()">
+            Cancelar
+          </button>
+
+          <button mat-flat-button color="primary" (click)="checkPassword()">
+            Confirmar
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  }
+
+  <!-- Mensaje bonito cuando el acceso admin es correcto -->
+  @if (showSuccessMessage) {
+    <div class="password-modal">
+      <mat-card class="password-card success-card">
+        <h3>✅ Acceso concedido</h3>
+        <p>
+          El modo administrador ha sido activado.<br>
+          Ahora puedes modificar el estado de los lugares.
+        </p>
+
+        <button mat-flat-button color="primary" (click)="closeSuccessMessage()">
+          Entendido
+        </button>
+      </mat-card>
+    </div>
+  }
+
+  <!-- Confirmación bonita para bloquear o desbloquear un lugar -->
+  @if (showAdminConfirm) {
+    <div class="password-modal">
+      <mat-card class="password-card admin-confirm-card">
+        <h3>
+          {{ pendingAction === 'unlock' ? '🔓 Confirmar desbloqueo' : '🔒 Confirmar bloqueo' }}
+        </h3>
+
+        <p>
+          @if (pendingPlace) {
+            {{ pendingAction === 'unlock'
+            ? '¿Quieres desbloquear ' + pendingPlace.name + '?'
+            : '¿Quieres volver a bloquear ' + pendingPlace.name + '?' }}
+          }
+        </p>
+
+        <div class="password-actions">
+          <button mat-stroked-button (click)="cancelAdminConfirm()">
+            Cancelar
+          </button>
+
+          <button mat-flat-button color="primary" (click)="confirmAdminAction()">
+            Confirmar
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  }
+
+  <!-- Botón para comprobar ubicación y desbloquear sitios cercanos -->
   @if (!selectedPlace && !isAdminMode) {
     <button class="check-in-btn" (click)="checkLocation()">
       <mat-icon>my_location</mat-icon>
@@ -18,12 +94,14 @@
     </button>
   }
 
+  <!-- Tarjeta inferior con la información del lugar seleccionado -->
   @if (selectedPlace) {
     <div class="info-card-overlay">
       <mat-card class="place-info-card">
 
         <div class="image-header">
           <img [src]="selectedPlace.image" [alt]="selectedPlace.name">
+
           <button class="close-btn" (click)="closeCard()">
             <mat-icon>close</mat-icon>
           </button>

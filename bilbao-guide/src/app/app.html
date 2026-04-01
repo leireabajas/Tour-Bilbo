@@ -1,6 +1,15 @@
 <mat-toolbar color="primary" class="top-bar">
-  <span>Bilbao Guide ⚡</span>
+  <span class="brand">Bilbao Guide ⚡</span>
   <span class="spacer"></span>
+
+  <button
+    mat-icon-button
+    routerLink="/avatar-selector"
+    class="avatar-button"
+    aria-label="Cambiar avatar"
+  >
+    <img [src]="avatarUrl" alt="Avatar" class="top-avatar">
+  </button>
 </mat-toolbar>
 
 <div class="content-container">
@@ -22,5 +31,15 @@
 
   <button mat-icon-button routerLink="/passport" routerLinkActive="active-link">
     <mat-icon>local_activity</mat-icon>
+  </button>
+
+  <!-- Solo visible cuando el modo admin está activo -->
+  <button
+    *ngIf="isAdminMode"
+    mat-icon-button
+    routerLink="/pending-requests"
+    routerLinkActive="active-link"
+  >
+    <mat-icon>notifications</mat-icon>
   </button>
 </mat-toolbar>
